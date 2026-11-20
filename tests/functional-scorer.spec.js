@@ -30,7 +30,7 @@ const fillMatchMetadata = async (page, title, possessionText) => {
 
 const selectRosterPlayers = async (page, count = 7) => {
   const playerBtns = page.locator('div.grid > button');
-  if (await playerBtns.first().isVisible({ timeout: 5000 })) {
+  if (await playerBtns.first().isVisible({ timeout: 5000 }).catch(() => false)) {
     const total = await playerBtns.count();
     let selected = 0;
     for (let i = 0; i < total && selected < count; i++) {
