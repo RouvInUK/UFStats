@@ -42,6 +42,11 @@ test.describe('Functional Test Suite - Pull Tracker Options', () => {
     await expect(lineupTab).toBeVisible({ timeout: 15000 });
     await lineupTab.click();
 
+    const startNewMatchBtn = page.locator('button:has-text("Start New Match")');
+    if (await startNewMatchBtn.isVisible({ timeout: 2000 }).catch(() => false)) {
+      await startNewMatchBtn.click().catch(() => {});
+    }
+
     await fillMatchMetadata(page, `Pull Test ${Date.now()}`, 'Pull (Defense)');
 
     // Start point if possible
